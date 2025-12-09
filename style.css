@@ -1,0 +1,731 @@
+:root {
+    --accept-btn-color: #3942E6;
+    --return-btn-color: #868BE6;
+    --principal-form-color: white;
+    --secondary-font-color: #868BE6;
+    --form-shadow: 5px 5px 15px rgba(0, 0, 0, 0.25);
+    --button-shadow: 0px 7px 3px rgba(0, 0, 0, 0.25);
+    --link-color: blue;
+    --link-size: 1.75vh;
+    --link-weight: 400;
+    --border: 0.25vh solid #000000;
+    --background-color: #E6E9FF;
+}
+body {
+    width: 100vw;
+    height: 100vh; 
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    background-color: var(--background-color);
+}
+body * {
+    font: normal normal bold 1.4em "Arial", sans-serif;
+    appearance: none;
+    outline: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+a.btn {
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+button,
+.btn {
+    width: auto;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+li {
+    list-style: none;
+}
+input {
+    width: 100%;
+    font-size: 2.25vh;
+    font-weight: 200;
+}
+.principal-container {
+    box-shadow: var(--form-shadow);
+    background-color: var(--principal-form-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start
+}
+.btn-accept {
+    background-color: var(--accept-btn-color);
+}
+.btn-accept:hover,
+.dashboard .menu-btn:hover {
+    background-color: #2e37c8;
+}
+.btn-return {
+    background-color: var(--return-btn-color);
+}
+
+.btn-return:hover {
+    background-color: #7276c4;
+}
+
+.link {
+    display: block;
+    text-align: left;
+    font-size: var(--link-size);
+    color: var(--link-color);
+    font-weight: var(--link-weight);
+    background-color: transparent;
+    margin: 1.5vh 0;
+}
+
+#secondary-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+/*
+    Index CSS
+*/
+.index {
+    display: flex;
+    justify-content: right;
+    align-items: right;
+}
+.index >* {
+    width: 100%;
+}
+.index .principal-container {
+    justify-content: flex-start;
+    align-items: center;
+    box-shadow: none;
+}
+.index .principal-container * {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.index a {
+    box-shadow: var(--button-shadow);
+}
+.index #ads {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.index #secondary-container {
+    position: absolute;
+}
+.index #slogan {
+    font-style: italic;
+    text-align: center;
+    font-weight: 100;
+}
+/*
+    Login CSS, Register CSS
+*/
+.login .form,
+.register .form {
+    margin: 10% 10%;
+}
+.login section,
+.register section {
+    display: flex;
+}
+.login .form input,
+.register .form input {
+    border-bottom: 0.05vh solid #000000;
+}
+.login .section-link,
+.login .link {
+    text-decoration: underline;
+    text-decoration-color: var(--link-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+/*
+    Setup CSS
+*/
+.setup option:checked {
+    background-color: #4E26EB;
+}
+
+.setup option {
+    color: var(--secondary-font-color);
+    font-style: italic;
+}
+
+.setup select {
+    border-bottom: 0.25vh solid #000000;
+}
+
+.setup footer {
+    display: flex;
+    justify-content: center;
+}
+
+.setup #btn-generate-plan {
+    border-bottom: 0.25vh solid #000000;
+    border-left: 0.25vh solid #000000;
+    background-color: var(--accept-btn-color);
+}
+
+/*
+    Dashboard CSS
+*/
+.dashboard .principal-container {
+    width: 90%;
+    min-height: 100vh;
+    height: auto;
+}
+.dashboard #navbar {
+    background-color: #868BE6;
+}
+.dashboard #navbar > * {
+    display: flex;
+    justify-content: flex-end
+}
+.dashboard #logout-btn {
+    text-align: center;
+}
+.dashboard .progress-bar {
+    background-color: #2e37c8;
+}
+.dashboard #plan-container > * {
+    width: auto;
+}
+.dashboard #plan-header {
+    border-bottom: var(--border);
+}
+/*
+*/
+
+
+
+
+.dashboard #plan-menus {
+    width: auto;
+    display: grid;
+    justify-items: center;
+}
+
+.dashboard .menu-btn {
+    font-weight: 100;
+    text-align: left;
+    word-wrap: break-word;
+    background-color: var(--accept-btn-color);
+}
+.dashboard .menu {
+    width: 100%;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    align-self: flex-start;
+    overflow: hidden;
+    box-shadow: var(--button-shadow);
+}
+.dashboard .menu-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: 
+        max-height 0.5s ease,
+        padding 0.3s ease;
+}
+.dashboard .menu-content.show {
+    position: relative;
+}
+.dashboard .menu-content p {
+    font-weight: 300;
+    display: block;
+}
+.dashboard .menu-content button {
+    font-weight: 700;
+    display: block;
+}
+/*
+    Exercises CSS
+*/
+.exercises * {
+    width: 100%;
+    text-align: center;
+}
+.exercises #header-exercise {
+    width: 100%;
+    height: 10vh;
+    align-self: flex-start;
+}
+.exercises #exit-exercise * {
+    width: auto;
+    height: auto;
+    color: var(--return-btn-color);
+    background-color: transparent;
+}
+.exercises #exit-exercise {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+}
+.exercises .progress-bar {
+    width: 100%;
+    height: 25%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.exercises .progress-bar * {
+    width: 80%;
+    height: 100%;
+    border-radius: 10vw;
+    background-color: #2e37c8;
+}
+.exercises #course-section label {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.exercises #activity-name label {
+    font-weight: 500;
+}
+.exercises #options {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background-color: var(--secondary-font-color);
+}
+.exercises #options button {
+    box-shadow: var(--button-shadow);
+}
+.exercises button {
+    width: auto;
+}
+/* ---------- MEDIA QUERY DESKS ---------- */
+@media (min-width: 1200px) {
+    /*
+        Index
+    */
+    .index .principal-container {
+        width: 40%;
+        height: 100%;
+    }
+    .index .btn {
+        width: 19vw;
+        height: 9vh;
+        font-size: 4vh;
+    }
+    .index #name-site {
+        font-size: 13vh;
+        margin-top: 11vh;
+        margin-bottom: 1vh;
+    }
+    .index #slogan {
+        font-size: 2.25vh;
+    }
+    .index .buttons {
+        margin-top: 11.5vh;
+        gap: 3vh;
+    }
+    /*
+        Login
+    */
+    .login .principal-container {
+        width: 25%;
+        height: 45%;
+    }
+    /*
+        Register
+    */
+    .register .principal-container {
+        width: 25%;
+        height: 50%;
+    }
+    /*
+        Login, Register
+    */
+    .login label,
+    .register label {
+        font-size: 3rem;
+    }
+    .login .section-link,
+    .login .link,
+    .register .section-link,
+    .register .link {
+        margin: 0.75vh 0;
+    }
+    .login .section-btn,
+    .register .section-btn {
+        gap: 0.15vw;
+        justify-content: flex-end;
+    }
+    .login button:not(.link),
+    .login .btn,
+    .register button:not(.link),
+    .register .btn {
+        width: 7vw;
+        height: 5vh;
+        font-size: 1.25rem;
+        margin-top: 5vh;
+    }
+    /*
+        Setup
+    */
+    .setup .principal-container {
+        width: 65%;
+        padding: 3%;
+    }
+    .setup .principal-container form {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: 100%;
+        gap: 2%;
+    }
+    .setup #language-container label {
+        font-size: 7.5vh;
+    }
+
+    .setup .form-left {
+        width: 60%;
+        border-right: 0.05vh solid #000000;
+    }
+
+    .setup .form-right {
+        width: 38%;
+    }
+
+    .setup #idiom-container option {
+        font-size: 3vh;
+    }
+
+    .setup #idiom-container {
+        width: 55%;
+        font-size: 2vh;
+        margin: 2.5% 1.5%;
+    }
+
+    .setup #learning-container label {
+        font-size: 4vh;
+    }
+
+    .setup #learning-container option {
+        font-size: 2.5vh;
+    }
+
+    .setup #level-container {
+        width: 35%;
+        margin: 2.5% 1.5%;
+    }
+
+    .setup #objetive-container {
+        padding-left: 10%;
+        margin-top: 7%;
+    }
+
+    .setup #objetive-container label {
+        font-size: 5.5vh;
+    }
+
+    .setup #objetive-container option {
+        font-size: 3.5vh;
+    }
+
+    .setup #objetive-container select {
+        width: 80%;
+        margin-top: 7%;
+        margin-left: 3.5%;
+    }
+
+    .setup #btn-generate-plan {
+        font-size: 5vh;
+        padding: 1.5vh 2.5vw;
+    }
+
+    /*
+        Dashboard
+    */
+    .dashboard #logout-btn {
+        width: 5vw;
+        height: 7vh;
+        font-size: 5vh;
+    }
+    .dashboard .progress-bar {
+        width: 85%;
+        height: 3vh;
+        border-radius: 10vw;
+        margin: 11vh auto;
+    }
+    .dashboard #plan-container {
+        margin-top: 15vh;
+    }
+    .dashboard #plan-container > * {
+        margin: 1.5vw;
+    }
+    .dashboard #plan-header {
+        font-size: 5vh;
+    }
+    /*
+    */
+    .dashboard #plan-menus {
+        gap: 0.5vw;
+        margin: 7vh 2.5vw;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    }
+    .dashboard .menu-btn {
+        width: 100%;
+        min-width: 350px;
+        font-size: 5vh;
+        padding: 0vh 0.5vw;
+    }
+    .dashboard .menu-content.show {
+        max-height: 350px;
+        padding: 1vw;
+    }
+    .dashboard .menu-content p {
+        font-size: 3vh;
+    }
+    .dashboard .menu-content button {
+        font-size: 4vh;
+        padding: 0.5vh 0.75vw;
+        margin: 0.75vh auto;
+    }
+    /*
+        Exercises
+    */
+    .exercises .principal-container {
+        width: 70%;
+        height: 80%;
+    }
+    .exercises #exit-exercise button {
+        font-size: 3rem;
+        padding: 1.5vh 2.5vw;
+    }
+    .exercises #topic-course label {
+        font-size: 5rem;
+    }
+    .exercises #activity-options {
+        margin-top: 5vh;
+    }
+    .exercises #activity-name label {
+        font-size: 3rem;
+    }
+    .exercises #options button {
+        font-size: 2rem;
+        padding: 1.5vh 2.5vw;
+    }
+    .exercises #topic-course {
+        margin-top: 11vh;
+    }
+    .exercises #activity-name {
+        margin: 5vh 0vw;
+    }
+    .exercises #options {
+        padding: 5vh 0vw;
+        gap: 1vw;
+    }
+}
+
+/* ---------- MEDIA QUERY SMARTHPHONES ---------- */
+@media (max-width: 768px) and (min-width: 480px) {
+
+    /*
+        Index
+    */
+    .index .btn {
+        width: 55vw;
+        height: 9vh;
+        font-size: 1.75rem;
+    }
+    .index .principal-container {
+        width: 100%;
+        height: 70%;
+    }
+    .index #name-site {
+        font-size: 13vh;
+        margin-top: 7vh;
+        margin-bottom: 0.5vh;
+    }
+    .index #slogan {
+        font-size: 1.15rem;
+    }
+    .index .buttons {
+        margin-top: 9vh;
+        gap: 3vh;
+    }
+    /*
+        Login
+    */
+    .login .principal-container {
+        width: 100%;
+        height: 55%;
+    }
+    /*
+        Register
+    */
+    .register .principal-container {
+        width: 100%;
+        height: 60%;
+    }
+    /*
+        Login, Register
+    */
+    .login label,
+    .register label {
+        font-size: 5vh;
+    }
+    .login input,
+    .register input {
+        font-size: 3vh;
+    }
+    .login .section-link,
+    .login .link,
+    .register .section-link,
+    .register .link {
+        font-size: 2vh;
+        margin: 1vh 0;
+    }
+    .login .section-btn,
+    .register .section-btn {
+        gap: 1vw;
+        justify-content: flex-end;
+    }
+    .login button:not(.link),
+    .login .btn,
+    .register button:not(.link),
+    .register .btn {
+        width: 27vw;
+        height: 7vh;
+        font-size: 2.5vh;
+        margin-top: 7vh;
+    }
+    /*
+        Setup
+    */
+    .setup {
+        height: auto;
+    }
+    .setup .principal-container {
+        width: 90%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 3%;
+    }
+    .setup label {
+        font-size: 5vh;
+    }
+    .setup .principal-container>* {
+        width: 100%;
+    }
+    .setup option {
+        font-size: 3vh;
+    }
+    .setup select {
+        width: 70%;
+        padding: 1vh 3vw;
+    }
+    .setup footer {
+        margin-top: 5vh;
+    }
+    .setup #btn-generate-plan {
+        font-size: 5vh;
+        padding: 2vh 3vw;
+        margin-bottom: 5vh;
+    }
+    /*
+        Dashboard
+    */
+    .dashboard #logout-btn {
+        width: 15vw;
+        height: 7vh;
+        font-size: 5vh;
+    }
+    .dashboard .progress-bar {
+        width: 85%;
+        height: 3vh;
+        border-radius: 10vw;
+        margin: 7vh auto;
+    }
+    .dashboard #plan-container {
+        margin-top: 11vh;
+    }
+    .dashboard #plan-container > * {
+        margin: 1.5vw;
+    }
+    .dashboard #plan-header {
+        font-size: 4vh;
+    }
+    /*
+    */
+    .dashboard #plan-menus {
+        gap: 0.5vw;
+        margin: 5vh 1.5vw;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    }
+    .dashboard .menu-btn {
+        width: 100%;
+        min-width: 125px;
+        font-size: 5vh;
+        padding: 0vh 0.5vw;
+    }
+    .dashboard .menu-content.show {
+        max-height: 350px;
+        padding: 1vw;
+    }
+    .dashboard .menu-content p {
+        font-size: 3vh;
+    }
+    .dashboard .menu-content button {
+        font-size: 4vh;
+        padding: 0.5vh 0.75vw;
+        margin: 0.75vh auto;
+    }
+    /*
+        Exercises
+    */
+    .exercises .principal-container {
+        width: 100%;
+        height: 80%;
+    }
+    .exercises #exit-exercise button {
+        font-size: 2rem;
+        padding: 1.5vh 2.5vw;
+    }
+    .exercises #topic-course label {
+        font-size: 2.25rem;
+    }
+    .exercises #activity-options {
+        margin-top: 5vh;
+    }
+    .exercises #activity-name label {
+        font-size: 1.5rem;
+    }
+    .exercises #options button {
+        font-size: 1.25rem;
+        padding: 2.5vh 2.5vw;
+    }
+    .exercises #topic-course {
+        margin-top: 11vh;
+    }
+    .exercises #activity-name {
+        margin: 5vh 0vw;
+    }
+    .exercises #options {
+        padding: 4.5vh 0vw;
+        gap: 3vw;
+    }
+}
